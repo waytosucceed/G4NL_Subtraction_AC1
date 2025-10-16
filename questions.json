@@ -1,0 +1,127 @@
+[
+  {
+    "questionText": "Sophie checked the apples on the shelf before and after customers bought some. Subtract the amounts to find how many apples are left.",
+    "operation": "-",
+    "firstRow": ["7", "5", "8", "4"],
+    "secondRow": ["", "2", "5", "2"],
+    "carryRow": [null, null, null, null],
+    "answerRow": ["7", "3", "3", "2"]
+  },
+  {
+    "questionText": "Sophie noted the change in the number of oranges after a busy morning of sales. Subtract to find the remaining oranges.",
+    "operation": "-",
+    "firstRow": ["5", "4", "8", "7"],
+    "secondRow": ["2", "1", "7", "6"],
+    "carryRow": [null, null, null, null],
+    "answerRow": ["3", "3", "1", "1"]
+  },
+  {
+    "questionText": "The boxes of cereal were counted at the start and end of the day. Subtract to find out how many boxes remain.",
+    "operation": "-",
+    "firstRow": ["7", "4", "2", "9"],
+    "secondRow": ["", "4", "2", "0"],
+    "carryRow": [null, null, null, null],
+    "answerRow": ["7", "0", "0", "9"]
+  },
+  {
+    "questionText": "Sophie recorded how many snack packets were sold during the afternoon rush. Subtract to find how many packets are left on the shelves.",
+    "operation": "-",
+    "firstRow": ["4", "3", "8", "4"],
+    "secondRow": ["3", "2", "2", "1"],
+    "carryRow": [null, null, null, null],
+    "answerRow": ["1", "1", "6", "3"]
+  },
+  {
+    "questionText": "Sophie tracked the cartons of juice before and after the customers purchased some. Subtract to find the remaining cartons.",
+    "operation": "-",
+    "firstRow": ["1", "6", "6", "7"],
+    "secondRow": ["", "6", "2", "1"],
+    "carryRow": [null, null, null, null],
+    "answerRow": ["1", "0", "4", "6"]
+  },
+  {
+    "questionText": "The water bottles on the shelves were counted before and after a busy sale period. Subtract to find the number of bottles left.",
+    "operation": "-",
+    "firstRow": ["7", "1", "9", "8"],
+    "secondRow": ["2", "5", "3", "5"],
+    "carryRow": ["6", null, null, null],
+    "answerRow": ["4", "6", "6", "3"]
+  },
+
+
+{
+    "questionText": "The bakery section’s bread loaves were tallied before and after customers made purchases. Subtract to find how many loaves remain.",
+    "operation": "-",
+    "firstRow": ["3", "1", "2", "8"],
+    "secondRow": ["", "1", "6", "4"],
+    "carryRow": [null, "10", null, null],
+    "answerRow": ["2", "9", "6", "4"]
+  },
+  {
+    "questionText": "Sophie tracked the cookie packs on display and after sales. Subtract to find the remaining packs.",
+    "operation": "-",
+    "firstRow": ["2", "4", "8", "2"],
+    "secondRow": ["1", "2", "0", "5"],
+    "carryRow": [null, null, "7", null],
+    "answerRow": ["1", "2", "7", "7"]
+  },
+  {
+    "questionText": "Sophie tracked the cookie packs on display and after sales. Subtract to find the remaining packs.",
+    "operation": "-",
+    "firstRow": ["5", "9", "7", "3"],
+    "secondRow": ["", "5", "3", "5"],
+    "carryRow": [null, null, "6", null],
+    "answerRow": ["5", "4", "3", "8"]
+  },
+  {
+    "questionText": "The jars of jam were counted in the morning and after customers bought some. Subtract to find out how many jars are left.",
+    "operation": "-",
+    "firstRow": ["1", "8", "3", "4"],
+    "secondRow": ["", "5", "8", "0"],
+    "carryRow": [null, "7", null, null],
+    "answerRow": ["1", "2", "5", "4"]
+  },
+  {
+    "questionText": "The soda bottles on the shelves were counted before and after a sale. Subtract to find how many bottles remain.",
+    "operation": "-",
+    "firstRow": ["4", "0", "1", "7"],
+    "secondRow": ["", "6", "5", "3"],
+    "carryRow": ["3", "9", null, null],
+    "answerRow": ["3", "3", "6", "4"]
+  },
+  {
+    "questionText": "The milk cartons were tracked throughout the day. Subtract to find how many cartons are left after sales.",
+    "operation": "-",
+    "firstRow": ["9", "3", "5", "8"],
+    "secondRow": ["", "5", "6", "0"],
+    "carryRow": ["8", "12", null, null],
+    "answerRow": ["8", "7", "9", "8"]
+  },
+  {
+    "questionText": "Sophie noted the packets of rice available before and after customers bought some. Subtract to find the remaining packets.",
+    "operation": "-",
+    "firstRow": ["4", "8", "7", "1"],
+    "secondRow": ["2", "8", "9", "0"],
+    "carryRow": ["3", "17", null, null],
+    "answerRow": ["1", "9", "8", "1"]
+  },
+  {
+    "questionText": "The cans of soup were counted at the start and end of the sale period. Subtract to find how many cans remain.",
+    "operation": "-",
+    "firstRow": ["6", "2", "4", "7"],
+    "secondRow": ["3", "6", "9", "4"],
+    "carryRow": ["5", "11", null, null],
+    "answerRow": ["2", "5", "5", "3"]
+  },
+  {
+    "questionText": "Sophie tracked the total number of soda bottles and the number sold. Subtract to find how many are left on the shelves.",
+    "operation": "-",
+    "firstRow": ["9", "0", "9", "0"],
+    "secondRow": ["5", "9", "6", "8"],
+    "carryRow": ["8", null, "8", null],
+    "answerRow": ["3", "1", "2", "2"]
+  }
+
+
+
+]

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity 2</title>
+  <link rel="stylesheet" href="wts.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+
+ 
+
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      box-shadow: 5px 5px 10px rgb(0, 0, 0);
+      padding-bottom: 10px;
+    }
+
+    .imgdiv {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .imgdiv img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .overlay-content {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 95%;
+      max-width: 95%;
+      padding: 0 10px;
+      box-sizing: border-box;
+    }
+
+    .main-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+      position: absolute;
+      top: 75px;
+    }
+
+    .math-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .place-value-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .place-value-header span {
+      width: 50px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .place-value-header .tth {
+      color: #20c997;
+    }
+
+    .place-value-header .th {
+      color: #FFD700;
+    }
+
+    .place-value-header .h {
+      color: #8A2BE2;
+    }
+
+    .place-value-header .t {
+      color: #4169E1;
+    }
+
+    .place-value-header .o {
+      color: #FF6347;
+    }
+
+    .math-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 6px 0;
+      gap: 10px;
+    }
+
+    .math-row input,
+    .math-row .digit {
+      width: 50px;
+      height: 50px;
+      font-size: 1.4rem;
+      text-align: center;
+      border: 2px solid #333;
+      border-radius: 4px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .math-row input {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .math-row .digit {
+      background: rgba(248, 249, 250, 0.9);
+      border: 2px solid #666;
+      font-weight: bold;
+    }
+
+    .carry-row input {
+      background: rgba(255, 255, 0, 0.3);
+      border-color: #FFD700;
+      font-size: 1rem;
+      height: 35px;
+    }
+
+    .carry-row .empty-space,
+    .empty-space {
+      width: 50px;
+      height: 50px;
+    }
+
+    .math-line {
+      height: 2px;
+      background-color: #333;
+      margin: 10px 5px;
+      border-radius: 1px;
+    }
+
+    .controls-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      min-width: 200px;
+    }
+
+    .button-container {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-submit,
+    .btn-next {
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: none;
+    }
+
+    .btn-submit {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .btn-submit:hover {
+      background-color: #218838;
+      transform: translateY(-2px);
+    }
+
+    .btn-next {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .btn-next:hover {
+      background-color: #0056b3;
+      transform: translateY(-2px);
+    }
+
+    .message {
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-align: center;
+      padding: 10px;
+      border-radius: 6px;
+      min-height: 40px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .message.success {
+      background: linear-gradient(45deg, #d4edda, #c3e6cb);
+      color: #155724;
+      border: 2px solid #28a745;
+    }
+
+    .message.error {
+      background: linear-gradient(45deg, #f8d7da, #f1b0b7);
+      color: #721c24;
+      border: 2px solid #dc3545;
+    }
+
+    .operation-symbol {
+      position: absolute;
+      left: -12px;
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .nav-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .nav-btn {
+      min-width: 45px;
+      height: 30px;
+      border: 2px solid #007bff;
+      background: white;
+      color: #007bff;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-btn:hover {
+      background: #f56c6c;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: #f56c6c;
+      color: white;
+    }
+
+    .nav-btn.completed {
+      background: rgb(70, 198, 70);
+      color: white;
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 768px) {
+      .overlay-content {
+        top: 8%;
+        width: 100%;
+        padding: 0 5px;
+      }
+
+      .math-container {
+        padding: 10px;
+      }
+
+      .math-row input,
+      .math-row .digit,
+      .carry-row .empty-space {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+      }
+
+      .carry-row input {
+        height: 30px;
+      }
+
+      .place-value-header span {
+        width: 40px;
+        font-size: 0.9rem;
+      }
+
+      .nav-btn {
+        height: 34px;
+        min-width: 36px;
+        font-size: 12px;
+      }
+
+      .btn-submit,
+      .btn-next {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+      }
+
+      .question {
+        font-size: 1rem;
+      }
+
+      .main-content {
+        gap: 15px;
+      }
+
+      .message {
+        font-size: 1rem;
+      }
+    }
+
+    .question {
+      font-size: 1.2rem;
+      font-weight: bold;
+      /* border-radius: 6px; */
+      text-align: center;
+      width: 90%;
+    }
+
+    @media (min-width: 769px) and (max-width: 1200px) {
+      .overlay-content {
+        width: 92%;
+        top: 10%;
+      }
+
+      .math-container {
+        padding: 12px;
+      }
+
+      .math-row input,
+      .math-row .digit {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+      }
+
+      .carry-row input {
+        height: 32px;
+      }
+
+      .place-value-header span {
+        width: 45px;
+        font-size: 1rem;
+      }
+
+      .nav-btn {
+        min-width: 42px;
+        height: 38px;
+        font-size: 13px;
+      }
+
+      .btn-submit,
+      .btn-next {
+        font-size: 0.85rem;
+        padding: 7px 14px;
+      }
+
+      .message {
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+  <!-- Header -->
+  <div class="header">
+    <img src="Logo.png" width="5%" style="float: left; margin-top: 25px;" />
+    <span><img src="header.png" width="30%" class="img-responsive" /></span>
+  </div>
+
+  <br />
+  <center>
+    <h1 id="heading">Subtraction</h1>
+
+    <!-- Question Navigation -->
+    <div class="question-nav" id="questionNav">
+      <div class="nav-buttons" id="navButtons">
+        <!-- Dynamic buttons will be inserted here -->
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="imgdiv">
+        <img src="question_img.jpg" alt="Background Image" />
+        <div class="overlay-content" id="questionContent"></div>
+      </div>
+    </div>
+
+    <audio id="cheers">
+      <source src="cheers.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="sound" src="points.mp3"></audio>
+    <audio id="fail" src="fail.mp3"></audio>
+  </center>
+
+  <script>
+    let questions = [];
+    let currentQuestionIndex = 0;
+    let completedQuestions = new Set();
+
+
+
+    // Initialize on page load
+    window.onload = function () {
+      if (questions.length === 0) {
+        // Try to load from JSON file
+        fetch('questions.json')
+          .then(response => response.json())
+          .then(data => {
+            questions = data;
+            initializeApp();
+          })
+          .catch(error => {
+            console.error('Failed to load questions:', error);
+            initializeApp(); // Use sample questions
+          });
+      } else {
+        initializeApp();
+      }
+    };
+
+    function initializeApp() {
+      createNavigationButtons();
+      loadQuestion();
+    }
+
+    function createNavigationButtons() {
+      const navButtons = document.getElementById('navButtons');
+      navButtons.innerHTML = '';
+
+      for (let i = 0; i < questions.length; i++) {
+        const button = document.createElement('button');
+        button.className = 'nav-btn';
+        button.innerText = `Q${i + 1}`;
+        button.onclick = () => goToQuestion(i);
+        button.id = `nav-btn-${i}`;
+        navButtons.appendChild(button);
+      }
+
+      updateNavigationButtons();
+    }
+
+    function updateNavigationButtons() {
+      for (let i = 0; i < questions.length; i++) {
+        const button = document.getElementById(`nav-btn-${i}`);
+        if (button) {
+          // Remove all classes first
+          button.classList.remove('active', 'completed');
+
+          // Add appropriate class
+          if (i === currentQuestionIndex) {
+            button.classList.add('active');
+          } else if (completedQuestions.has(i)) {
+            button.classList.add('completed');
+          }
+        }
+      }
+    }
+
+    function goToQuestion(index) {
+      if (index >= 0 && index < questions.length) {
+        currentQuestionIndex = index;
+        loadQuestion();
+        updateNavigationButtons();
+      }
+    }
+
+    function loadQuestion() {
+      const question = questions[currentQuestionIndex];
+      const container = document.getElementById('questionContent');
+      container.innerHTML = '';
+
+      // Question text
+      const questionText = document.createElement('div');
+      questionText.className = 'question';
+      questionText.innerText = question.questionText;
+      container.appendChild(questionText);
+
+      const mainContent = document.createElement('div');
+      mainContent.className = 'main-content';
+
+      const mathContainer = document.createElement('div');
+      mathContainer.className = 'math-container';
+
+      // Headers
+      const headers = ['TTh', 'Th', 'H', 'T', 'O'];
+      const headerClasses = ['tth', 'th', 'h', 't', 'o'];
+      const headerRow = document.createElement('div');
+      headerRow.className = 'place-value-header';
+
+      const maxLength = Math.max(
+        question.firstRow.length,
+        question.secondRow.length,
+        question.answerRow.length,
+        question.carryRow.length || 0
+      );
+
+      const headerLabels = headers.slice(-maxLength);
+      const headerClassNames = headerClasses.slice(-maxLength);
+      headerLabels.forEach((label, i) => {
+        const span = document.createElement('span');
+        span.className = headerClassNames[i];
+        span.innerText = label;
+        headerRow.appendChild(span);
+      });
+      mathContainer.appendChild(headerRow);
+
+      // Carry Row
+      if (question.carryRow.some(c => c !== null)) {
+        const carryRow = document.createElement('div');
+        carryRow.className = 'math-row carry-row';
+
+        const pad = maxLength - question.carryRow.length;
+        for (let i = 0; i < pad; i++) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-space';
+          carryRow.appendChild(empty);
+        }
+
+        question.carryRow.forEach(carry => {
+          if (carry !== null) {
+            const input = document.createElement('input');
+            input.className = 'carryBox';
+            // input.maxLength = 1;
+            input.addEventListener('input', checkInputs);
+            carryRow.appendChild(input);
+          } else {
+            const empty = document.createElement('div');
+            empty.className = 'empty-space';
+            carryRow.appendChild(empty);
+          }
+        });
+
+        mathContainer.appendChild(carryRow);
+      }
+
+      // First Row
+      const firstRow = document.createElement('div');
+      firstRow.className = 'math-row';
+
+      const padFirst = maxLength - question.firstRow.length;
+      for (let i = 0; i < padFirst; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-space';
+        firstRow.appendChild(empty);
+      }
+
+      question.firstRow.forEach(digit => {
+        const div = document.createElement('div');
+        div.className = 'digit';
+        div.innerText = digit;
+        firstRow.appendChild(div);
+      });
+      mathContainer.appendChild(firstRow);
+
+      // Second Row
+      const secondRow = document.createElement('div');
+      secondRow.className = 'math-row';
+      secondRow.style.position = 'relative';
+
+      const symbol = document.createElement('div');
+      symbol.className = 'operation-symbol';
+      symbol.innerText = question.operation;
+      secondRow.appendChild(symbol);
+
+      const padSecond = maxLength - question.secondRow.length;
+      for (let i = 0; i < padSecond; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-space';
+        secondRow.appendChild(empty);
+      }
+
+      question.secondRow.forEach(digit => {
+        const div = document.createElement('div');
+        if (digit !== '') {
+          div.className = 'digit';
+          div.innerText = digit;
+        } else {
+          div.className = 'empty-space';
+        }
+        secondRow.appendChild(div);
+      });
+
+      mathContainer.appendChild(secondRow);
+
+      // Line
+      const line = document.createElement('div');
+      line.className = 'math-line';
+      mathContainer.appendChild(line);
+
+      // Answer Row
+      const answerRow = document.createElement('div');
+      answerRow.className = 'math-row';
+
+      const padAnswer = maxLength - question.answerRow.length;
+      for (let i = 0; i < padAnswer; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-space';
+        answerRow.appendChild(empty);
+      }
+
+      question.answerRow.forEach(() => {
+        const input = document.createElement('input');
+        input.className = 'resultBox';
+        input.maxLength = 1;
+        input.addEventListener('input', checkInputs);
+        answerRow.appendChild(input);
+      });
+      mathContainer.appendChild(answerRow);
+
+      mainContent.appendChild(mathContainer);
+
+      // Controls
+      const controlsContainer = document.createElement('div');
+      controlsContainer.className = 'controls-container';
+
+      const buttonContainer = document.createElement('div');
+      buttonContainer.className = 'button-container';
+
+      const submitBtn = document.createElement('button');
+      submitBtn.className = 'btn btn-submit';
+      submitBtn.id = 'submitBtn';
+      submitBtn.innerText = 'Submit Answer';
+      submitBtn.onclick = checkAnswer;
+
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'btn btn-next';
+      nextBtn.id = 'nextBtn';
+      nextBtn.innerText = 'Next Question';
+      nextBtn.onclick = loadNextQuestion;
+
+      buttonContainer.appendChild(submitBtn);
+      buttonContainer.appendChild(nextBtn);
+      controlsContainer.appendChild(buttonContainer);
+
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'message';
+      messageDiv.id = 'message';
+      controlsContainer.appendChild(messageDiv);
+
+      mainContent.appendChild(controlsContainer);
+      container.appendChild(mainContent);
+    }
+
+    function checkInputs() {
+      const carryInputs = Array.from(document.querySelectorAll('.carryBox'));
+      const resultInputs = Array.from(document.querySelectorAll('.resultBox'));
+      const submitBtn = document.getElementById('submitBtn');
+      const messageDiv = document.getElementById('message');
+
+      // Check if all required inputs are filled
+      const allFilled = [...carryInputs, ...resultInputs].every(input => {
+        return input.value.trim() !== '';
+      });
+
+      if (allFilled) {
+        submitBtn.style.display = 'inline-block';
+        messageDiv.className = 'message';
+      } else {
+        submitBtn.style.display = 'none';
+        messageDiv.className = 'message';
+      }
+    }
+
+    function loadNextQuestion() {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        loadQuestion();
+        updateNavigationButtons();
+      } else {
+        showCompletionScreen();
+      }
+    }
+
+    function showCompletionScreen() {
+      // Hide navigation
+      document.getElementById('questionNav').style.display = 'none';
+
+      // Hide all content inside #questionContent
+      const container = document.getElementById('questionContent');
+      container.innerHTML = '';
+
+      // Create an image element for last.jpg
+      const finalImage = document.createElement('img');
+      finalImage.src = 'last.jpg';
+      finalImage.alt = 'All questions completed';
+      finalImage.style.width = '100%';
+      // finalImage.style.maxWidth = '600px';
+      finalImage.style.marginTop = '20px';
+      finalImage.style.borderRadius = '10px';
+      finalImage.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.2)';
+
+      container.appendChild(finalImage);
+
+      // Play celebration sound
+      document.getElementById('cheers')?.play();
+
+      // Hide heading
+      document.getElementById('heading').style.display = 'none';
+
+      // Hide background question image
+      const imgDiv = document.querySelector('.imgdiv img');
+      if (imgDiv) imgDiv.style.display = 'none';
+    }
+
+    function checkAnswer() {
+      const carryInputs = Array.from(document.querySelectorAll('.carryBox')).map(i => i.value.trim());
+      const resultInputs = Array.from(document.querySelectorAll('.resultBox')).map(i => i.value.trim());
+      const question = questions[currentQuestionIndex];
+
+      // Add pulse animation to inputs
+      [...document.querySelectorAll('.carryBox'), ...document.querySelectorAll('.resultBox')].forEach(input => {
+        input.classList.add('input-checking');
+        setTimeout(() => input.classList.remove('input-checking'), 1000);
+      });
+
+      // Check carry values
+      const expectedCarryValues = question.carryRow.filter(c => c !== null);
+      const carryCorrect = JSON.stringify(carryInputs) === JSON.stringify(expectedCarryValues);
+
+      // Check result values
+      const resultCorrect = JSON.stringify(resultInputs) === JSON.stringify(question.answerRow);
+
+      const messageElement = document.getElementById("message");
+      const submitBtn = document.getElementById('submitBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      if (carryCorrect && resultCorrect) {
+        messageElement.innerHTML = '<span class="text">Good job!</span> <span class="emoji">😀</span>';
+        messageElement.className = 'message success';
+        // document.getElementById('sound')?.play();
+
+        // Mark question as completed
+        completedQuestions.add(currentQuestionIndex);
+        updateNavigationButtons();
+
+        // Hide submit button and show next button
+        submitBtn.style.display = 'none';
+        nextBtn.style.display = 'inline-block';
+      } else {
+        messageElement.innerHTML = '<span class="text">Try Again</span> <span class="emoji">😎</span><span class="text">!</span>';
+        messageElement.className = 'message error';
+        // document.getElementById('fail')?.play();
+
+        // Keep submit button visible for retry
+        submitBtn.style.display = 'inline-block';
+        nextBtn.style.display = 'none';
+      }
+      // Reset animation classes
+      setTimeout(() => {
+        messageElement.classList.remove('success', 'error');
+      }, 2000);
+    }
+  </script>
+</body>
+
+</html>
